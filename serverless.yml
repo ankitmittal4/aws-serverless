@@ -1,0 +1,22 @@
+service: aws-serverless
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ap-south-1
+
+functions: 
+  sayHelloServerless:
+    handler: hello.handler
+    events:
+      - httpApi:
+          path: /hello
+          method: GET
+
+  sayByeServerless:
+    handler: bye.handler
+    events:
+      - httpApi:
+          path: /bye
+          method: GET
